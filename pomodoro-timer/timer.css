@@ -1,107 +1,85 @@
-/* Web pomodoro timer with the app's cat — on top of the shared style.css. The room window and the LCD look like the
-   app's main screen (room above, amber seven-segment remote below). Scoped to body.pt. */
-body.pt {
-  --lcd: #1f1b17; --lcd-edge: #0f0d0b; --amber: #e0a63e; --amber-off: rgba(224, 166, 62, .09);
-  background: radial-gradient(800px 520px at 50% 0%, color-mix(in srgb, var(--mustard) 14%, transparent), transparent 70%), var(--bg);
-}
-.pt .bar { max-width: 1040px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 16px 0; display: flex; align-items: center; justify-content: space-between; }
-.pt .bar .brand { font-size: 16px; }
-.pt .bar .brand img { width: 30px; height: 30px; }
-.pt .lang a { font-size: 13px; padding: 5px 11px; }
+/* Web pomodoro timer: the approved design (site-design/landing2/2/pomodoro-timer/), on top of /assets/site2.css. */
+/* the timer band turns olive for breaks */
+.band-top{transition:background-color .8s ease}
+.band-top:has(.stage[data-mode="short"]),.band-top:has(.stage[data-mode="long"]){background:var(--olive)}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.lang{padding-top:24px;font:600 14px/1 var(--body);opacity:.8}
+.lang a{text-decoration:none}
+main.pt-top{display:grid;grid-template-columns:1fr minmax(0,450px);gap:56px;align-items:center;padding-top:40px;padding-bottom:72px}
+.intro h1{padding-bottom:0}
+.intro .lead{margin:22px 0 0;opacity:.85}
+.getrow{margin-top:34px}
+.tie{font:italic 400 24px/1.3 var(--serif);color:var(--mustard);margin-bottom:14px}
+.getline{display:flex;align-items:center;gap:20px}
+.qr{display:none;align-items:center;gap:12px;font:600 14px/1.35 var(--body);opacity:.85}
+.qr>span{display:block;padding:6px;background:var(--cream);border-radius:8px}
+.qr img{width:52px;height:52px}
+@media (min-width:900px) and (hover:hover){.qr{display:flex}}
 
-.pt main { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-.pt .intro { text-align: center; padding: 22px 0 18px; }
-.pt h1 { margin: 0 0 8px; font-weight: 900; letter-spacing: -.8px; font-size: clamp(30px, 7.4vw, 50px); line-height: 1.05; }
-.pt h1 em { font-style: normal; color: var(--accent); }
-.pt .intro .lead { margin: 0 auto; font-size: 17px; max-width: 40ch; }
+.stage{width:100%}
+.room{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:804/932;background:#1d1815;box-shadow:0 30px 60px -28px rgba(0,0,0,.55)}
+.room .v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.stage[data-mode="focus"] .v.rest,.stage:not([data-mode="focus"]) .v.focus{opacity:0}
+.hud{position:absolute;left:12px;right:60px;top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.modes{display:flex;gap:4px;padding:4px;border-radius:99px;background:rgba(47,42,40,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.modes button{border:0;background:none;color:var(--cream);font:700 13px/1 var(--body);padding:8px 12px;border-radius:99px;cursor:pointer}
+.modes button[aria-selected="true"]{background:var(--cream);color:var(--ink)}
+.pill{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;background:rgba(47,42,40,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--cream);font:700 13px/1 var(--body);padding:10px 13px}
+.today:empty{display:none}
+.settings{position:absolute;right:12px;top:12px}
+.settings summary{list-style:none;cursor:pointer;width:40px;height:40px;padding:0}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.settings .sheet{position:absolute;right:0;top:48px;width:min(320px,calc(100vw - 56px));background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;box-shadow:0 20px 50px -14px rgba(0,0,0,.5);z-index:3}
+.sheet .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sheet label{display:flex;flex-direction:column;gap:6px;font:700 13px/1.2 var(--body);color:var(--ink2)}
+.sheet input[type=number]{font:700 17px/1 ui-monospace,Menlo,monospace;color:var(--ink);padding:9px 10px;border:1.5px solid var(--line);border-radius:10px;background:#fff;width:100%}
+.sheet .row{display:flex;align-items:center;gap:8px}
+.sheet .row input{width:64px}
+.sheet .check{flex-direction:row;align-items:center;gap:10px;margin-top:14px;font-size:14px;color:var(--ink)}
+.sheet .check input{width:18px;height:18px;accent-color:var(--terra)}
+.sheet .keys{margin-top:14px;font-size:12px;color:var(--ink2)}
 
-/* ---------- the timer: a big room (like the app's main screen) and a slim remote under it ---------- */
-.pt .stage { --w: min(100%, 600px, calc((100svh - 330px) * 804 / 932)); width: var(--w); min-width: min(100%, 420px); margin: 0 auto; border-radius: 26px; overflow: visible; box-shadow: var(--shadow); }
-.pt .room { position: relative; aspect-ratio: 804 / 932; border-radius: 26px 26px 0 0; overflow: hidden; background: #3b2f27; }
-.pt .room .v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .6s ease; }
-.pt .room .rest { opacity: 0; }
-.pt .stage:is([data-mode="short"], [data-mode="long"]) .room .rest { opacity: 1; }
+.remote{margin-top:14px;background:var(--ink);border-radius:26px;padding:18px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.lcd{background:#3a2f22;border-radius:16px;padding:14px 16px 12px;box-shadow:inset 0 3px 0 rgba(0,0,0,.35)}
+.digits{width:100%;max-width:230px;height:auto;display:block}
+.digits polygon.off{fill:#4a3d2c}
+.digits polygon.on,.digits rect.on{fill:#f0b545;filter:drop-shadow(0 0 3px rgba(240,181,69,.5))}
+.stage:not([data-mode="focus"]) .digits polygon.on,.stage:not([data-mode="focus"]) .digits rect.on{fill:#b9c77e;filter:drop-shadow(0 0 3px rgba(185,199,126,.5))}
+.blocks{display:grid;grid-template-columns:repeat(25,1fr);gap:2px;margin-top:10px}
+.blocks i{height:5px;background:#4a3d2c;border-radius:1px}
+.blocks i.on{background:#f0b545}
+.stage:not([data-mode="focus"]) .blocks i.on{background:#b9c77e}
+.status{margin-top:8px;font:600 12px/1.3 var(--body);color:rgba(244,236,218,.7)}
+.controls{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.btn.go{justify-content:center;background:var(--mustard);color:var(--ink);border:0;cursor:pointer;min-width:120px;font:700 20px/1 var(--caps);letter-spacing:.06em;text-transform:uppercase;padding:16px 20px}
+.stage[data-run="running"] .btn.go{background:var(--cream)}
+.row2{display:flex;gap:10px;justify-content:space-between}
+.icon{flex:1;height:44px;border-radius:12px;border:1.5px solid rgba(244,236,218,.2);background:none;color:var(--cream);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.icon:hover{background:rgba(244,236,218,.08)}
 
-/* chips over the room, like the app's HUD */
-.pt .pill { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; font-size: 13px; font-weight: 800;
-  background: rgba(31, 26, 22, .62); color: rgba(242, 232, 212, .85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.pt .hud { position: absolute; top: 12px; left: 12px; right: 58px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.pt .modes { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px; background: rgba(31, 26, 22, .62); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
-.pt .modes button { white-space: nowrap; font: inherit; font-size: 13px; font-weight: 800; height: 28px; padding: 0 11px; border: 0; border-radius: 999px; cursor: pointer;
-  background: transparent; color: rgba(242, 232, 212, .7); transition: background .15s, color .15s; }
-.pt .modes button[aria-selected="true"] { background: var(--cream); color: #2f2a28; }
+.text section+section{margin-top:56px}
+.text ol li{color:var(--ink2)}
+.how{display:grid;grid-template-columns:1fr 160px;gap:40px;align-items:center}
+.how img{width:160px}
 
-.pt .settings { position: absolute; top: 12px; right: 12px; left: 12px; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; }
-.pt .settings > * { pointer-events: auto; }
-.pt .settings summary { list-style: none; cursor: pointer; width: 34px; padding: 0; justify-content: center; }
-.pt .settings summary::-webkit-details-marker { display: none; }
-.pt .settings summary svg, .pt .controls svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.pt .settings[open] summary { background: var(--cream); color: #2f2a28; }
-.pt .sheet { margin-top: 8px; width: min(100%, 320px); padding: 16px; border-radius: 18px; background: rgba(31, 26, 22, .9); color: var(--cream);
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 12px 30px rgba(0, 0, 0, .35); }
-.pt .sheet .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 10px; }
-.pt .sheet label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 700; color: rgba(242, 232, 212, .7); }
-.pt .sheet .row { display: flex; align-items: center; gap: 8px; }
-.pt .sheet input[type="number"] { width: 100%; min-width: 0; font: 700 16px ui-monospace, "SF Mono", Menlo, monospace; padding: 8px 10px; border-radius: 10px;
-  border: 1px solid rgba(242, 232, 212, .18); background: rgba(0, 0, 0, .25); color: var(--cream); }
-.pt .sheet .row input { width: 64px; }
-.pt .sheet .check { flex-direction: row; align-items: center; gap: 8px; margin: 6px 0; font-size: 14px; }
-.pt .sheet .check input { width: 18px; height: 18px; accent-color: var(--mustard); }
-.pt .keys { margin: 10px 0 0; font-size: 12px; color: rgba(242, 232, 212, .45); }
-
-/* the remote: LCD on the left, buttons on the right */
-.pt .remote { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 0 0 26px 26px; background: #3a2f28; }
-.pt .lcd { flex: 1; min-width: 0; background: var(--lcd); border: 3px solid var(--lcd-edge); border-radius: 16px; padding: 10px 12px 8px; box-shadow: inset 0 2px 10px rgba(0, 0, 0, .5); }
-.pt .digits { display: block; width: min(100%, 190px); height: auto; margin: 0 auto; }
-.pt .digits .on { fill: var(--amber); filter: drop-shadow(0 0 4px rgba(224, 166, 62, .35)); }
-.pt .digits .off { fill: var(--amber-off); }
-.pt .stage[data-run="paused"] .digits .on { animation: blink 1.2s steps(2, jump-none) infinite; }
-@keyframes blink { 50% { opacity: .35; } }
-.pt .blocks { display: grid; grid-template-columns: repeat(25, 1fr); gap: 2px; margin: 8px 0 6px; }
-.pt .blocks i { height: 6px; background: var(--amber-off); }
-.pt .blocks i.on { background: var(--amber); }
-.pt .status { margin: 0; text-align: center; font: 700 11.5px/1.35 ui-monospace, "SF Mono", Menlo, monospace; color: color-mix(in srgb, var(--amber) 80%, transparent);
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pt .controls { display: flex; flex-direction: column; gap: 8px; width: 128px; flex: none; }
-.pt .controls .go { width: 100%; padding: 13px 10px; font-size: 18px; }
-.pt .controls .row2 { display: flex; gap: 8px; }
-.pt .controls .icon { flex: 1; padding: 9px 0; color: var(--cream); border-color: rgba(242, 232, 212, .2); }
-
-/* ---------- the app card ---------- */
-.pt .app { max-width: 600px; margin: 28px auto 0; display: flex; gap: 16px; align-items: flex-start; padding: 18px; border-radius: 22px; background: var(--card); border: 1px solid var(--line); }
-.pt .app .icon { width: 56px; height: 56px; border-radius: 14px; image-rendering: pixelated; flex: none; }
-.pt .app h2 { margin: 0 0 6px; font-size: 19px; font-weight: 900; line-height: 1.2; }
-.pt .app p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: var(--muted); }
-.pt .app .get { display: inline-block; vertical-align: middle; border-radius: 12px; }
-.pt .app .get img { width: 150px; height: auto; }
-.pt .app .free { display: inline-block; vertical-align: middle; margin-left: 10px; font-size: 13px; font-weight: 700; color: var(--muted); }
-
-/* ---------- SEO text ---------- */
-.pt .text { max-width: 640px; margin: 48px auto 0; }
-.pt .text h2 { font-size: 24px; font-weight: 900; letter-spacing: -.3px; margin: 36px 0 10px; }
-.pt .text p, .pt .text li { font-size: 16px; line-height: 1.6; }
-.pt .text ol { padding-left: 22px; }
-.pt .text li { margin: 0 0 6px; }
-.pt .foot { text-align: center; padding: 40px 16px max(28px, env(safe-area-inset-bottom)); font-size: 13px; color: var(--muted); }
-.pt .foot a { color: inherit; }
-
-/* phone: the room edge to edge, a tighter intro so the Start button is above the fold */
-@media (max-width: 599px) {
-  .pt main { padding: 0; }
-  .pt .intro { padding: 12px 16px 14px; }
-  .pt h1 { font-size: clamp(24px, 6.6vw, 40px); }
-  .pt .intro .lead { font-size: 15px; }
-  .pt .stage { width: 100%; min-width: 0; border-radius: 0; box-shadow: none; }
-  .pt .room { border-radius: 0; aspect-ratio: 804 / 800; }
-  .pt .room .v { object-position: 50% 70%; }
-  .pt .remote { border-radius: 0; }
-  .pt .app, .pt .text { margin-left: 16px; margin-right: 16px; }
-}
-@media (min-width: 600px) {
-  .pt .intro { padding: 14px 0 20px; }
-  .pt h1 { font-size: 40px; }
-  .pt .intro .lead { max-width: none; font-size: 16px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .pt .stage[data-run="paused"] .digits .on { animation: none; }
+@media (max-width:860px){
+  .lang{padding-top:16px}
+  main.pt-top{grid-template-columns:1fr;gap:18px;padding-top:20px;padding-bottom:40px}
+  .intro h1{font-size:46px}
+  .intro .lead{font-size:16px;margin-top:12px}
+  .intro{display:contents}
+  .intro h1{order:0}
+  .getrow{order:1;margin-top:-4px;display:flex;align-items:center;gap:12px}
+  .tie{order:2;font-size:17px;margin:0;line-height:1.2}
+  .getline{order:1;flex:0 0 auto}
+  .getline .badge img{height:44px;width:auto}
+  .stage{order:2}
+  .intro .lead{order:3;margin-top:6px;font-size:16px}
+  .remote{padding:12px;gap:12px;border-radius:22px}
+  .btn.go{min-width:104px;padding:14px 16px;font-size:18px}
+  .icon{height:38px}
+  .how{grid-template-columns:1fr}
+  .how img{display:none}
 }

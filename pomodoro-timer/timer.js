@@ -117,6 +117,8 @@
       askedNotify = true; Notification.requestPermission().catch(() => {});
     }
     unlockAudio();
+    // the break clip isn't fetched with the page (it's needed only when the first focus ends): start loading it now
+    if (videos.rest.preload === "none") { videos.rest.preload = "auto"; videos.rest.load(); }
     clearTimeout(endTimer); endTimer = setTimeout(tick, state.left + 50);   // a single timeout survives background-tab throttling of the interval
     if (!counted) { counted = true; window.goatcounter?.count?.({ path: "timer-start", title: "Timer start", event: true }); }
     sync();

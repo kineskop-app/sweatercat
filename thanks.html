@@ -2,20 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sweater Cat — Thank you</title>
 <meta name="robots" content="noindex">
-<title>Mrr! You're on the list</title>
-<link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=981dc66c">
+<meta name="theme-color" content="#2f7f79">
+<link rel="icon" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preload" href="/assets/fonts/Oswald-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site2.css?v=1c69913a">
+<style>
+.solo{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.solo .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 16px 64px}
+.solo .stage{position:relative;width:240px;height:200px;margin-bottom:8px}
+.solo .sun{position:absolute;left:50%;bottom:0;width:240px;height:120px;transform:translateX(-50%);border-radius:120px 120px 0 0;background:var(--terra)}
+.solo .stage img{position:absolute;left:50%;bottom:-4px;width:200px;transform:translateX(-50%)}
+.solo h1{padding-bottom:0;font-size:clamp(48px,7vw,92px)}
+.solo p{font-size:18px;opacity:.85;margin:18px 0 30px;max-width:24em}
+.solo .links{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;align-items:center}
+.solo .links a:not(.btn){font-weight:700;opacity:.85}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <main class="doc" style="text-align:center;margin:0 auto;padding-top:80px">
-    <img src="img/icon.png" alt="" style="width:110px;height:110px;border-radius:26px;image-rendering:pixelated;margin:0 auto">
-    <h1>Mrr! You're on the list</h1>
-    <p>We'll write once — the day Sweater Cat is out on the App Store.</p>
-    <p><a class="btn" href="./">Back to Sweater Cat</a></p>
-  </main>
-</div>
+<main class="band-top solo olive">
+  <div class="wrap"><a class="brand" href="/"><img src="/assets/media/icon-64.png" alt="" width="32" height="32">Sweater Cat</a></div>
+  <div class="wrap mid">
+    <div class="stage" aria-hidden="true"><span class="sun"></span><img class="px" src="/assets/cat/cheer.png" alt="" width="200" height="200"></div>
+    <h1>Mrr! <em>Thank you.</em></h1>
+    <p>Tofu got your note. We read every message and reply when there is something to answer.</p><div class="links"><a class="btn mustard" href="/">Back to Sweater Cat</a><a href="/pomodoro-timer/">Online pomodoro timer</a></div>
+  </div>
+</main>
 </body>
 </html>
