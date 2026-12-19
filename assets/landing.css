@@ -141,3 +141,32 @@ details p{color:var(--ink2);margin-top:10px;max-width:40em}
 
 /* Cyrillic caps with a breve (Й) need a touch more line height than the design's .9 */
 html[lang=uk] h1{line-height:1.1}
+
+/* language links: several on one line (English · Українською · 日本語) */
+.brand .lang a{text-decoration:none}
+.brand .lang a:hover{text-decoration:underline}
+
+/* Japanese (/ja/): M PLUS Rounded 1c for kana/kanji (fonts.css, subset by tools/build_timer.py); no Japanese italic,
+   so the serif-italic accents become bold rounded in the accent colour. The English review quote keeps Instrument Serif. */
+html[lang=ja]{--caps:"Oswald","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",sans-serif;--body:ui-rounded,"SF Pro Rounded","Nunito","M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif}
+html[lang=ja] body{line-break:strict;word-break:normal}
+html[lang=ja] h1{font-size:clamp(46px,5.4vw,84px);line-height:1.12;letter-spacing:.01em}
+html[lang=ja] h1 em,html[lang=ja] .band h2 em,html[lang=ja] .last h2 em{font-family:var(--body);font-style:normal;font-weight:700;line-height:1.35}
+html[lang=ja] h1 em{font-size:.5em;margin-top:.4em}
+html[lang=ja] .band h2{font-size:clamp(32px,3.6vw,52px);line-height:1.2}
+html[lang=ja] .band h2 em{font-size:.6em;margin-top:.35em}
+html[lang=ja] .paper h2{font-size:clamp(30px,3.2vw,44px);line-height:1.25}
+html[lang=ja] .paper h2 em{font-family:var(--body);font-style:normal;font-weight:700;font-size:1em}
+html[lang=ja] .last h2{font-size:clamp(32px,4vw,56px);line-height:1.25}
+html[lang=ja] .last h2 em{font-size:.7em;margin-top:.3em}
+html[lang=ja] .hint{font:700 20px/1 var(--body)}
+html[lang=ja] .guilt{font:700 20px/1.6 var(--body)}
+html[lang=ja] .band p,html[lang=ja] .sub{line-height:1.7}
+html[lang=ja] .steps .n{letter-spacing:.12em}
+@media (max-width:860px){
+  html[lang=ja] h1{font-size:44px}
+  html[lang=ja] h1 em{font-size:22px}
+  html[lang=ja] .band h2{font-size:32px}
+  html[lang=ja] .hint{font-size:18px}
+}
+html[lang=ja] .sub{max-width:27em}
