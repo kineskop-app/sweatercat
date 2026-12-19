@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["U2UAEHHU5C.com.kineskop.sweatercat"],
+        "components": [{ "/": "/f/*", "comment": "Focus together invites (only once the app lists applinks:sweatercat.app)" }]
+      }
+    ]
+  }
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Помодоро таймер з котом — безкоштовний онлайн-таймер фокусу</title>
+<meta name="description" content="Безкоштовний онлайн помодоро таймер із піксельним котом. Тофу працює за ноутбуком, поки ти фокусуєшся 25 хвилин, і дрімає на перерві. Без реєстрації.">
+<meta name="theme-color" content="#f4ecda">
+<link rel="canonical" href="https://sweatercat.app/pomodoro-timer/uk/">
+<link rel="alternate" hreflang="en" href="https://sweatercat.app/pomodoro-timer/">
+<link rel="alternate" hreflang="uk" href="https://sweatercat.app/pomodoro-timer/uk/">
+<link rel="alternate" hreflang="x-default" href="https://sweatercat.app/pomodoro-timer/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Помодоро таймер з котом — безкоштовний онлайн-таймер фокусу">
+<meta property="og:description" content="Безкоштовний онлайн помодоро таймер із піксельним котом. Тофу працює за ноутбуком, поки ти фокусуєшся 25 хвилин, і дрімає на перерві. Без реєстрації.">
+<meta property="og:url" content="https://sweatercat.app/pomodoro-timer/uk/">
+<meta property="og:image" content="https://sweatercat.app/pomodoro-timer/media/focus.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../favicon.png">
+<link rel="stylesheet" href="../../style.css?v=583325b7">
+<link rel="stylesheet" href="../../pomodoro-timer/timer.css?v=583325b7">
+<link rel="preload" as="video" href="../../pomodoro-timer/media/rest.mp4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Помодоро таймер з котом", "url": "https://sweatercat.app/pomodoro-timer/uk/", "applicationCategory": "ProductivityApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "Kineskop"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Цей помодоро таймер безкоштовний?", "acceptedAnswer": {"@type": "Answer", "text": "Так. Він працює в браузері без реєстрації й реклами. Налаштування й лічильник за сьогодні лишаються на твоєму пристрої."}}, {"@type": "Question", "name": "Чи працює він у фоновій вкладці?", "acceptedAnswer": {"@type": "Answer", "text": "Так. Таймер рахує від годинника, а не від тіків, тому не відстає у фоновій вкладці. Коли раунд закінчиться, прозвучить тихе «мяу», а якщо дозволиш — прийде сповіщення."}}, {"@type": "Question", "name": "Можна змінити 25/5?", "acceptedAnswer": {"@type": "Answer", "text": "Так — відкрий «Налаштування» під таймером і задай фокус, коротку й довгу перерви та скільки помодоро до довгої перерви."}}, {"@type": "Question", "name": "Є застосунок?", "acceptedAnswer": {"@type": "Answer", "text": "Так, Sweater Cat для iPhone. Окрім таймера він блокує застосунки, що відволікають, має віджети й Live Activity і дає фокусуватись разом із другом."}}]}</script>
+<script type="application/json" id="ui">{"focus": "Фокус", "short": "Перерва", "long": "Довга перерва", "start": "Старт", "pause": "Пауза", "resume": "Далі", "reset": "Скинути", "skip": "Пропустити", "idle": "Тофу готовий, коли будеш готовий ти", "working": "Фокус · Тофу теж працює", "paused": "Пауза · Тофу чекає", "resting": "Перерва · встань, потягнись, випий води", "focusDone": "Готово! Тофу заслужив подрімати — відпочинь", "breakDone": "Перерва минула — повертайся до роботи з Тофу", "today": "Сьогодні: {n}", "notifFocus": "Фокус завершено! Час на перерву.", "notifBreak": "Перерва минула. Готовий фокусуватись?", "settings": "Налаштування", "focusMin": "Фокус, хв", "shortMin": "Перерва, хв", "longMin": "Довга перерва, хв", "longEvery": "Довга перерва після", "rounds": "помодоро", "sound": "Звук (тихе «мяу»)", "auto": "Запускати наступний автоматично", "keys": "Пробіл — старт / пауза · R — скинути"}</script>
+<script data-goatcounter="https://kineskop.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body class="pt">
+<header class="bar">
+  <a class="brand" href="../../uk/"><img src="../../img/icon.png" alt="" width="34" height="34">Sweater Cat</a>
+  <span class="lang"><a href="../">English</a></span>
+</header>
+<main>
+  <div class="intro">
+    <h1>Помодоро таймер <em>з котом</em></h1>
+    <p class="lead">Тофу працює поруч 25 хвилин, а на перерві дрімає. Безкоштовно, без реєстрації.</p>
+  </div>
+  <div class="stage" data-mode="focus" data-run="idle">
+    <div class="room">
+      <video class="v focus" src="../../pomodoro-timer/media/focus.mp4" poster="../../pomodoro-timer/media/focus.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+      <video class="v rest" src="../../pomodoro-timer/media/rest.mp4" poster="../../pomodoro-timer/media/rest.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+      <div class="hud">
+        <div class="modes" role="tablist">
+          <button role="tab" data-m="focus" aria-selected="true">Фокус</button>
+          <button role="tab" data-m="short">Перерва</button>
+          <button role="tab" data-m="long">Довга перерва</button>
+        </div>
+        <span class="today pill"></span>
+      </div>
+      <details class="settings">
+        <summary class="pill" aria-label="Налаштування" title="Налаштування"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></summary>
+        <div class="sheet">
+          <div class="grid">
+            <label>Фокус, хв<input type="number" name="focus" min="1" max="180" value="25"></label>
+            <label>Перерва, хв<input type="number" name="short" min="1" max="60" value="5"></label>
+            <label>Довга перерва, хв<input type="number" name="long" min="1" max="90" value="15"></label>
+            <label>Довга перерва після<span class="row"><input type="number" name="every" min="2" max="12" value="4"> помодоро</span></label>
+          </div>
+          <label class="check"><input type="checkbox" name="sound" checked> Звук (тихе «мяу»)</label>
+          <label class="check"><input type="checkbox" name="auto"> Запускати наступний автоматично</label>
+          <p class="keys">Пробіл — старт / пауза · R — скинути</p>
+        </div>
+      </details>
+    </div>
+    <div class="remote">
+      <div class="lcd">
+        <svg class="digits" viewBox="0 0 236 80" role="timer" aria-live="off" aria-label="25:00"></svg>
+        <div class="blocks" aria-hidden="true"></div>
+        <p class="status" aria-live="polite">Тофу готовий, коли будеш готовий ти</p>
+      </div>
+      <div class="controls">
+        <button class="btn go">Старт</button>
+        <div class="row2"><button class="btn ghost icon reset" aria-label="Скинути" title="Скинути"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></svg></button>
+        <button class="btn ghost icon skip" aria-label="Пропустити" title="Пропустити"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l9 7-9 7zM18 5v14"/></svg></button></div>
+      </div>
+    </div>
+  </div>
+
+  <aside class="app">
+    <img class="icon" src="../../img/icon.png" alt="" width="64" height="64">
+    <div>
+      <h2>На iPhone Тофу ще й блокує стрічки</h2>
+      <p>У застосунку Sweater Cat він блокує TikTok та Instagram, поки ти фокусуєшся, заробляє ґудзики за кожну сесію й облаштовує ними свою вінтажну квартиру.</p>
+      <a class="get" href="https://apps.apple.com/app/id6823695284" data-goatcounter-click="appstore-timer" data-goatcounter-title="App Store from timer (uk)">
+        <img src="../../img/appstore.svg" alt="Завантажити в App Store" width="160" height="53"></a>
+      <span class="free">Безкоштовно · iPhone</span>
+    </div>
+  </aside>
+
+  <article class="text">
+<section><h2>Як працює техніка Помодоро</h2>
+<ol>
+<li><b>Обери одну справу.</b> Лише одну: есей, розділ, пошту.</li>
+<li><b>Фокусуйся 25 хвилин.</b> Без телефона й вкладок. Спала на думку інша справа — запиши й працюй далі.</li>
+<li><b>Відпочинь 5 хвилин.</b> Встань, потягнись, випий води — як Тофу, справді відпочинь.</li>
+<li><b>Після чотирьох помодоро — довга перерва</b> на 15–30 хвилин.</li>
+</ol>
+<p>Техніку придумав Франческо Чирилло наприкінці 1980-х і назвав на честь кухонного таймера у формі помідора. Короткі відрізки фіксованої довжини допомагають почати й не відволіктися.</p>
+</section>
+<section><h2>Навіщо кіт?</h2>
+<p>Легше не відволікатися, коли поруч хтось працює, — тому й працюють бібліотеки та відео «study with me». Тофу і є цей «хтось»: він друкує на ноутбуці, поки ти фокусуєшся, і згортається на дивані, коли настає перерва. Нічого не треба налаштовувати — просто компанія.</p>
+</section>
+<section class="faq"><h2>Питання</h2>
+<details><summary>Цей помодоро таймер безкоштовний?</summary><p>Так. Він працює в браузері без реєстрації й реклами. Налаштування й лічильник за сьогодні лишаються на твоєму пристрої.</p></details>
+<details><summary>Чи працює він у фоновій вкладці?</summary><p>Так. Таймер рахує від годинника, а не від тіків, тому не відстає у фоновій вкладці. Коли раунд закінчиться, прозвучить тихе «мяу», а якщо дозволиш — прийде сповіщення.</p></details>
+<details><summary>Можна змінити 25/5?</summary><p>Так — відкрий «Налаштування» під таймером і задай фокус, коротку й довгу перерви та скільки помодоро до довгої перерви.</p></details>
+<details><summary>Є застосунок?</summary><p>Так, Sweater Cat для iPhone. Окрім таймера він блокує застосунки, що відволікають, має віджети й Live Activity і дає фокусуватись разом із другом.</p></details>
+</section>
+  </article>
+</main>
+<footer class="foot">
+  <span>від <a href="https://kineskop-app.github.io/">Kineskop</a> · <a href="../../uk/">Більше про Sweater Cat</a> · <a href="../../privacy.html">Конфіденційність</a></span>
+</footer>
+<audio class="snd done" src="../../pomodoro-timer/media/done.m4a" preload="auto"></audio>
+<audio class="snd back" src="../../pomodoro-timer/media/back.m4a" preload="auto"></audio>
+<script src="../../site.js?v=583325b7" defer></script>
+<script src="../../pomodoro-timer/timer.js?v=583325b7" defer></script>
+</body>
+</html>

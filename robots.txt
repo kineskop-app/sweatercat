@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /f/
+Sitemap: https://sweatercat.app/sitemap.xml
